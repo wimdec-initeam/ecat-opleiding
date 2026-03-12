@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eCat - Aperçu de la structure du catalogue</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --blue-900: #1e3a5f;
+    --blue-700: #2a5f9e;
+    --blue-500: #4a90d9;
+    --blue-300: #93bde8;
+    --blue-100: #e3eef9;
+    --blue-50: #f0f6fc;
+    --green-600: #2d8a4e;
+    --green-500: #38a169;
+    --green-100: #e6f4ec;
+    --orange-600: #c05621;
+    --orange-500: #dd6b20;
+    --orange-100: #feebc8;
+    --purple-600: #6b46c1;
+    --purple-500: #805ad5;
+    --purple-100: #e9d8fd;
+    --red-600: #c53030;
+    --red-500: #e53e3e;
+    --red-100: #fed7d7;
+    --teal-600: #2c7a7b;
+    --teal-500: #38b2ac;
+    --teal-100: #e6fffa;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    color: white;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.3rem; }
+  .header p { font-size: 1rem; opacity: 0.8; font-weight: 300; }
+
+  .nav {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0.6rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .nav a {
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--blue-700);
+    transition: all 0.2s;
+  }
+  .nav a:hover { background: var(--blue-100); }
+
+  .content { max-width: 1300px; margin: 0 auto; padding: 2rem; }
+
+  section { margin-bottom: 3rem; }
+  section > h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 0.3rem;
+  }
+  section > .section-intro {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-bottom: 1.25rem;
+    max-width: 750px;
+  }
+
+  /* ===== Blocs d'exemple ===== */
+  .example-box {
+    background: var(--blue-50);
+    border: 1px solid var(--blue-300);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    color: var(--blue-900);
+  }
+  .example-box .ex-title {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+    color: var(--blue-700);
+  }
+
+  /* ===== Workflow bar ===== */
+  .workflow-bar {
+    display: flex;
+    align-items: stretch;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .wf-phase {
+    flex: 1;
+    padding: 1.1rem 0.8rem;
+    text-align: center;
+    position: relative;
+    min-width: 120px;
+  }
+  .wf-phase h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .wf-phase p { font-size: 0.72rem; opacity: 0.85; line-height: 1.3; }
+  .wf-phase::after {
+    content: '\25B6';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: rgba(0,0,0,0.15);
+    z-index: 1;
+  }
+  .wf-phase:last-child::after { display: none; }
+  .wf-1 { background: var(--blue-100); color: var(--blue-900); }
+  .wf-2 { background: var(--green-100); color: var(--green-600); }
+  .wf-3 { background: var(--orange-100); color: var(--orange-600); }
+  .wf-4 { background: var(--purple-100); color: var(--purple-600); }
+  .wf-5 { background: var(--teal-100); color: var(--teal-600); }
+
+  /* ===== Cartes de concepts ===== */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .card-head {
+    padding: 0.9rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-head .icon { font-size: 1.25rem; }
+  .card-body {
+    padding: 1rem 1.2rem;
+  }
+  .card-body p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 0.5rem;
+  }
+  .card-body ul { list-style: none; padding: 0; }
+  .card-body li {
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    padding: 0.25rem 0 0.25rem 1rem;
+    position: relative;
+  }
+  .card-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gray-300);
+  }
+
+  .theme-blue .card-head { background: linear-gradient(135deg, var(--blue-700), var(--blue-500)); }
+  .theme-green .card-head { background: linear-gradient(135deg, var(--green-600), var(--green-500)); }
+  .theme-orange .card-head { background: linear-gradient(135deg, var(--orange-600), var(--orange-500)); }
+  .theme-purple .card-head { background: linear-gradient(135deg, var(--purple-600), var(--purple-500)); }
+  .theme-red .card-head { background: linear-gradient(135deg, var(--red-600), var(--red-500)); }
+  .theme-teal .card-head { background: linear-gradient(135deg, var(--teal-600), var(--teal-500)); }
+
+  /* ===== Flux de prix ===== */
+  .price-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+  }
+  .price-block {
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .price-block small { font-weight: 400; font-size: 0.72rem; display: block; opacity: 0.8; }
+  .price-arrow { font-size: 1.1rem; color: var(--gray-400); }
+
+  /* ===== Heritage ===== */
+  .inherit-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+  .inherit-level {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .inherit-box {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    min-width: 200px;
+    text-align: center;
+    border: 2px solid;
+  }
+  .inherit-desc {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+  }
+  .inherit-arrow {
+    text-align: center;
+    padding: 0.2rem 0 0.2rem 80px;
+    color: var(--gray-400);
+    font-size: 0.8rem;
+  }
+
+  /* ===== Tags ===== */
+  .tag {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .tag-blue { background: var(--blue-100); color: var(--blue-700); }
+  .tag-green { background: var(--green-100); color: var(--green-600); }
+  .tag-orange { background: var(--orange-100); color: var(--orange-600); }
+  .tag-purple { background: var(--purple-100); color: var(--purple-600); }
+
+  /* ===== SVG tree ===== */
+  .tree-container {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    overflow-x: auto;
+  }
+  .tree-container svg text {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ===== Legend ===== */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--gray-600);
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* ===== Highlight box ===== */
+  .highlight-box {
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+  }
+  .highlight-box strong { display: block; margin-bottom: 0.2rem; }
+  .hl-red { background: var(--red-100); border-left: 4px solid var(--red-500); color: var(--red-600); }
+  .hl-blue { background: var(--blue-100); border-left: 4px solid var(--blue-500); color: var(--blue-900); }
+  .hl-green { background: var(--green-100); border-left: 4px solid var(--green-500); color: var(--green-600); }
+
+  .sub-section { margin-top: 1.5rem; }
+  .sub-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .content { padding: 1rem; }
+    .concepts-grid { grid-template-columns: 1fr; }
+    .workflow-bar { flex-direction: column; }
+    .wf-phase::after { display: none; }
+  }
+
+  @media print {
+    .nav { display: none; }
+    section { break-inside: avoid; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>eCat - Structure du catalogue</h1>
+  <p>Formation pratique - apercu schematique</p>
+</div>
+
+<nav class="nav">
+  <a href="#workflow">Workflow</a>
+  <a href="#structuur">Structure</a>
+  <a href="#opties-keuzes">Options &amp; choix</a>
+  <a href="#overerving">Heritage</a>
+  <a href="#prijzen">Prix</a>
+  <a href="#uitzonderingen">Exceptions</a>
+  <a href="#publicatie">Publication</a>
+  <a href="#import-export">Import &amp; export</a>
+</nav>
+
+<div class="content">
+
+  <!-- ==================== WORKFLOW ==================== -->
+  <section id="workflow">
+    <h2>Comment construire un catalogue ?</h2>
+    <p class="section-intro">
+      La creation d'un catalogue suit toujours le meme ordre. D'abord la structure, puis le contenu, ensuite les prix, et enfin la publication.
+    </p>
+
+    <div class="workflow-bar">
+      <div class="wf-phase wf-1">
+        <h4>1. Donnees de base</h4>
+        <p>Creer le catalogue<br>Choisir le fournisseur</p>
+      </div>
+      <div class="wf-phase wf-2">
+        <h4>2. Arborescence</h4>
+        <p>Creer les programmes<br>= navigation dans votre gamme</p>
+      </div>
+      <div class="wf-phase wf-3">
+        <h4>3. Options &amp; articles</h4>
+        <p>Choix par defaut, options,<br>articles, exceptions</p>
+      </div>
+      <div class="wf-phase wf-4">
+        <h4>4. Prix</h4>
+        <p>Liste de prix, majorations,<br>coefficients</p>
+      </div>
+      <div class="wf-phase wf-5">
+        <h4>5. Publier</h4>
+        <p>Creer une version pour<br>utilisation dans eMeubel</p>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">Exemple concret - tout au long de la formation</div>
+      Supposons : vous etes le magasin de meubles <strong>"Meubelen Janssen"</strong> et vous souhaitez mettre en place le catalogue du fournisseur <strong>"De Ruiter Meubelfabriek"</strong> en version numerique.
+      Ils fabriquent des salons, des salles a manger et des chambres a coucher. Nous suivrons cet exemple etape par etape.
+    </div>
+  </section>
+
+  <!-- ==================== STRUCTUUR ==================== -->
+  <section id="structuur">
+    <h2>L'arborescence d'un catalogue</h2>
+    <p class="section-intro">
+      Un catalogue est organise sous forme d'arbre. Au sommet se trouve le catalogue lui-meme, en dessous les <strong>programmes</strong> (= dossiers/categories), et au niveau le plus bas les <strong>articles</strong> (= les produits proprement dits).
+    </p>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue-900);"></div> Catalogue</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green-500);"></div> Programme (= categorie/dossier)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--orange-500);"></div> Article (= produit)</div>
+    </div>
+
+    <div class="tree-container">
+      <svg viewBox="0 0 1100 420" style="width:100%;max-width:1100px;margin:0 auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .box { rx: 8; ry: 8; stroke-width: 2; }
+          .t { text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+          .t-main { font-size: 13px; }
+          .t-sub { font-size: 10px; font-weight: 400; opacity: 0.7; }
+          .t-example { font-size: 10.5px; font-weight: 500; font-style: italic; }
+          .conn { stroke: #d1d5db; stroke-width: 1.5; fill: none; }
+        </style>
+
+        <!-- CATALOGUE -->
+        <rect class="box" x="430" y="15" width="240" height="46" fill="#1e3a5f" stroke="#1e3a5f"/>
+        <text class="t t-main" x="550" y="30" fill="white" font-size="14">&#128218; Catalogue</text>
+        <text class="t t-sub" x="550" y="47" fill="#93bde8">"De Ruiter Meubelfabriek - 2026"</text>
+
+        <!-- Connexions vers niveau 1 -->
+        <line class="conn" x1="550" y1="61" x2="550" y2="85"/>
+        <line class="conn" x1="190" y1="85" x2="910" y2="85"/>
+        <line class="conn" x1="190" y1="85" x2="190" y2="100"/>
+        <line class="conn" x1="550" y1="85" x2="550" y2="100"/>
+        <line class="conn" x1="910" y1="85" x2="910" y2="100"/>
+
+        <!-- PROGRAMME NIVEAU 1 -->
+        <rect class="box" x="100" y="100" width="180" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="190" y="114" fill="#2d8a4e">&#128193; Salons</text>
+        <text class="t t-example" x="190" y="130" fill="#2d8a4e">categorie</text>
+
+        <rect class="box" x="460" y="100" width="180" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="550" y="114" fill="#2d8a4e">&#128193; Salles a manger</text>
+        <text class="t t-example" x="550" y="130" fill="#2d8a4e">categorie</text>
+
+        <rect class="box" x="820" y="100" width="180" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="910" y="114" fill="#2d8a4e">&#128193; Chambres a coucher</text>
+        <text class="t t-example" x="910" y="130" fill="#2d8a4e">categorie</text>
+
+        <!-- NIVEAU 2 sous Salons -->
+        <line class="conn" x1="190" y1="142" x2="190" y2="165"/>
+        <line class="conn" x1="100" y1="165" x2="290" y2="165"/>
+        <line class="conn" x1="100" y1="165" x2="100" y2="180"/>
+        <line class="conn" x1="290" y1="165" x2="290" y2="180"/>
+
+        <rect class="box" x="35" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="100" y="194" fill="#2d8a4e">&#128193; Ohio</text>
+        <text class="t t-example" x="100" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <rect class="box" x="225" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="290" y="194" fill="#2d8a4e">&#128193; Utah</text>
+        <text class="t t-example" x="290" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <!-- ARTICLES sous Ohio -->
+        <line class="conn" x1="100" y1="222" x2="100" y2="248"/>
+        <line class="conn" x1="42" y1="248" x2="158" y2="248"/>
+        <line class="conn" x1="42" y1="248" x2="42" y2="263"/>
+        <line class="conn" x1="100" y1="248" x2="100" y2="263"/>
+        <line class="conn" x1="158" y1="248" x2="158" y2="263"/>
+
+        <rect class="box" x="15" y="263" width="54" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="42" y="278" fill="#c05621" font-size="20">&#128715;</text>
+        <text class="t" x="42" y="296" fill="#c05621" font-size="9" font-weight="600">2-places</text>
+        <text class="t" x="42" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <rect class="box" x="73" y="263" width="54" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="100" y="278" fill="#c05621" font-size="20">&#128715;</text>
+        <text class="t" x="100" y="296" fill="#c05621" font-size="9" font-weight="600">3-places</text>
+        <text class="t" x="100" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <rect class="box" x="131" y="263" width="54" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="158" y="278" fill="#c05621" font-size="20">&#128715;</text>
+        <text class="t" x="158" y="296" fill="#c05621" font-size="9" font-weight="600">Angle</text>
+        <text class="t" x="158" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- ARTICLES sous Utah -->
+        <line class="conn" x1="290" y1="222" x2="290" y2="248"/>
+        <line class="conn" x1="260" y1="248" x2="320" y2="248"/>
+        <line class="conn" x1="260" y1="248" x2="260" y2="263"/>
+        <line class="conn" x1="320" y1="248" x2="320" y2="263"/>
+
+        <rect class="box" x="233" y="263" width="54" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="260" y="278" fill="#c05621" font-size="20">&#128715;</text>
+        <text class="t" x="260" y="296" fill="#c05621" font-size="9" font-weight="600">2-places</text>
+        <text class="t" x="260" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <rect class="box" x="293" y="263" width="54" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="320" y="278" fill="#c05621" font-size="20">&#128715;</text>
+        <text class="t" x="320" y="296" fill="#c05621" font-size="9" font-weight="600">Pouf</text>
+        <text class="t" x="320" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- NIVEAU 2 sous Salles a manger (modele/gamme) -->
+        <line class="conn" x1="550" y1="142" x2="550" y2="165"/>
+        <line class="conn" x1="475" y1="165" x2="625" y2="165"/>
+        <line class="conn" x1="475" y1="165" x2="475" y2="180"/>
+        <line class="conn" x1="625" y1="165" x2="625" y2="180"/>
+
+        <rect class="box" x="410" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="475" y="194" fill="#2d8a4e">&#128193; Malu</text>
+        <text class="t t-example" x="475" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <rect class="box" x="560" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="625" y="194" fill="#2d8a4e">&#128193; Torino</text>
+        <text class="t t-example" x="625" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <!-- Articles sous Malu -->
+        <line class="conn" x1="475" y1="222" x2="475" y2="248"/>
+        <line class="conn" x1="440" y1="248" x2="510" y2="248"/>
+        <line class="conn" x1="440" y1="248" x2="440" y2="263"/>
+        <line class="conn" x1="510" y1="248" x2="510" y2="263"/>
+
+        <rect class="box" x="410" y="263" width="60" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="440" y="278" fill="#c05621" font-size="18">&#127869;</text>
+        <text class="t" x="440" y="296" fill="#c05621" font-size="8.5" font-weight="600">Table 180</text>
+        <text class="t" x="440" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <rect class="box" x="480" y="263" width="60" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="510" y="278" fill="#c05621" font-size="18">&#129681;</text>
+        <text class="t" x="510" y="296" fill="#c05621" font-size="8.5" font-weight="600">Chaise</text>
+        <text class="t" x="510" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- Articles sous Torino -->
+        <line class="conn" x1="625" y1="222" x2="625" y2="263"/>
+        <rect class="box" x="595" y="263" width="60" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="625" y="278" fill="#c05621" font-size="18">&#127869;</text>
+        <text class="t" x="625" y="296" fill="#c05621" font-size="8.5" font-weight="600">Buffet</text>
+        <text class="t" x="625" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- NIVEAU 2 sous Chambres a coucher (modele/gamme) -->
+        <line class="conn" x1="910" y1="142" x2="910" y2="165"/>
+        <line class="conn" x1="840" y1="165" x2="980" y2="165"/>
+        <line class="conn" x1="840" y1="165" x2="840" y2="180"/>
+        <line class="conn" x1="980" y1="165" x2="980" y2="180"/>
+
+        <rect class="box" x="775" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="840" y="194" fill="#2d8a4e">&#128193; Heaven</text>
+        <text class="t t-example" x="840" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <rect class="box" x="915" y="180" width="130" height="42" fill="#e6f4ec" stroke="#38a169"/>
+        <text class="t t-main" x="980" y="194" fill="#2d8a4e">&#128193; Bossa</text>
+        <text class="t t-example" x="980" y="210" fill="#2d8a4e">modele/gamme</text>
+
+        <!-- Articles sous Heaven -->
+        <line class="conn" x1="840" y1="222" x2="840" y2="263"/>
+        <rect class="box" x="805" y="263" width="70" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="840" y="278" fill="#c05621" font-size="18">&#128716;</text>
+        <text class="t" x="840" y="296" fill="#c05621" font-size="8.5" font-weight="600">Matelas 90</text>
+        <text class="t" x="840" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- Articles sous Bossa -->
+        <line class="conn" x1="980" y1="222" x2="980" y2="263"/>
+        <rect class="box" x="943" y="263" width="74" height="55" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="980" y="278" fill="#c05621" font-size="18">&#128716;</text>
+        <text class="t" x="980" y="296" fill="#c05621" font-size="8.5" font-weight="600">Boxspring</text>
+        <text class="t" x="980" y="308" fill="#c05621" font-size="8" opacity="0.7">article</text>
+
+        <!-- Annotation -->
+        <rect x="370" y="336" width="360" height="68" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+        <text class="t" x="550" y="356" fill="#374151" font-size="11" font-weight="700">Comment lire cette arborescence ?</text>
+        <text class="t" x="550" y="374" fill="#6b7280" font-size="9.5">Vert = programmes (dossiers). Orange = articles (produits).</text>
+        <text class="t" x="550" y="392" fill="#6b7280" font-size="9.5">Naviguez dans les dossiers jusqu'au produit souhaite.</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== OPTIONS & CHOIX ==================== -->
+  <section id="opties-keuzes">
+    <h2>Options et choix - configurer un article</h2>
+    <p class="section-intro">
+      Un article seul n'est pas encore commandable. Le client doit d'abord le <strong>configurer</strong> : quel tissu, quels pieds, quelle dimension ? Cela se fait via des <strong>options</strong> (la question) et des <strong>possibilites de choix</strong> (les reponses).
+    </p>
+
+    <div class="tree-container">
+      <svg viewBox="0 0 960 640" style="width:100%;max-width:960px;margin:0 auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .box { rx: 8; ry: 8; stroke-width: 2; }
+          .t { text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+          .conn { stroke: #d1d5db; stroke-width: 1.5; fill: none; }
+        </style>
+
+        <!-- Article -->
+        <rect class="box" x="350" y="10" width="260" height="50" fill="#feebc8" stroke="#dd6b20"/>
+        <text class="t" x="480" y="27" fill="#c05621" font-size="14">&#128715; Ohio 3-places</text>
+        <text class="t" x="480" y="46" fill="#c05621" font-size="10" font-weight="400" opacity="0.7">article - prix de base : &#8364;900</text>
+
+        <!-- Connexion vers options -->
+        <line class="conn" x1="480" y1="60" x2="480" y2="90"/>
+        <line class="conn" x1="160" y1="90" x2="740" y2="90"/>
+        <line class="conn" x1="160" y1="90" x2="160" y2="110"/>
+        <line class="conn" x1="440" y1="90" x2="440" y2="110"/>
+        <line class="conn" x1="740" y1="90" x2="740" y2="110"/>
+
+        <!-- OPTION 1 : Tissu -->
+        <rect class="box" x="60" y="110" width="200" height="42" fill="#e9d8fd" stroke="#805ad5"/>
+        <text class="t" x="160" y="124" fill="#6b46c1" font-size="13">&#127912; Tissu/couleur</text>
+        <text class="t" x="160" y="140" fill="#6b46c1" font-size="9.5" font-weight="400">option (la "question")</text>
+
+        <!-- Choix tissu -->
+        <line class="conn" x1="160" y1="152" x2="160" y2="178"/>
+        <line class="conn" x1="64" y1="178" x2="256" y2="178"/>
+        <line class="conn" x1="64" y1="178" x2="64" y2="193"/>
+        <line class="conn" x1="160" y1="178" x2="160" y2="193"/>
+        <line class="conn" x1="256" y1="178" x2="256" y2="193"/>
+
+        <rect class="box" x="20" y="193" width="88" height="55" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="64" y="210" fill="#2c7a7b" font-size="11">Cuir A</text>
+        <text class="t" x="64" y="226" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;200</text>
+        <text class="t" x="64" y="240" fill="#2c7a7b" font-size="8" opacity="0.6">choix</text>
+
+        <rect class="box" x="116" y="193" width="88" height="55" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="160" y="210" fill="#2c7a7b" font-size="11">Tissu Basic</text>
+        <text class="t" x="160" y="226" fill="#2c7a7b" font-size="9" font-weight="400">&#8364;0</text>
+        <text class="t" x="160" y="240" fill="#2c7a7b" font-size="8" opacity="0.6">par defaut</text>
+
+        <rect class="box" x="212" y="193" width="88" height="55" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="256" y="210" fill="#2c7a7b" font-size="11">Tissu Plus</text>
+        <text class="t" x="256" y="226" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;80</text>
+        <text class="t" x="256" y="240" fill="#2c7a7b" font-size="8" opacity="0.6">choix</text>
+
+        <!-- Sous-choix sous Cuir A -->
+        <line class="conn" x1="64" y1="248" x2="64" y2="270"/>
+        <line class="conn" x1="34" y1="270" x2="94" y2="270"/>
+        <line class="conn" x1="34" y1="270" x2="34" y2="285"/>
+        <line class="conn" x1="94" y1="270" x2="94" y2="285"/>
+
+        <rect class="box" x="5" y="285" width="58" height="36" fill="#fed7d7" stroke="#e53e3e"/>
+        <text class="t" x="34" y="297" fill="#c53030" font-size="9.5">Noir</text>
+        <text class="t" x="34" y="312" fill="#c53030" font-size="8" opacity="0.6">sous-choix</text>
+
+        <rect class="box" x="67" y="285" width="58" height="36" fill="#fed7d7" stroke="#e53e3e"/>
+        <text class="t" x="96" y="297" fill="#c53030" font-size="9.5">Cognac</text>
+        <text class="t" x="96" y="312" fill="#c53030" font-size="8" opacity="0.6">sous-choix</text>
+
+        <!-- OPTION 2 : Pieds -->
+        <rect class="box" x="340" y="110" width="200" height="42" fill="#e9d8fd" stroke="#805ad5"/>
+        <text class="t" x="440" y="124" fill="#6b46c1" font-size="13">&#129476; Pieds</text>
+        <text class="t" x="440" y="140" fill="#6b46c1" font-size="9.5" font-weight="400">option</text>
+
+        <line class="conn" x1="440" y1="152" x2="440" y2="178"/>
+        <line class="conn" x1="390" y1="178" x2="490" y2="178"/>
+        <line class="conn" x1="390" y1="178" x2="390" y2="193"/>
+        <line class="conn" x1="490" y1="178" x2="490" y2="193"/>
+
+        <rect class="box" x="346" y="193" width="88" height="42" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="390" y="208" fill="#2c7a7b" font-size="11">Bois</text>
+        <text class="t" x="390" y="225" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;0</text>
+
+        <rect class="box" x="446" y="193" width="88" height="42" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="490" y="208" fill="#2c7a7b" font-size="11">Metal</text>
+        <text class="t" x="490" y="225" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;45</text>
+
+        <!-- OPTION 3 : Largeur (tailles fixes = choix normal) -->
+        <rect class="box" x="640" y="110" width="200" height="42" fill="#e9d8fd" stroke="#805ad5"/>
+        <text class="t" x="740" y="124" fill="#6b46c1" font-size="13">&#8596; Largeur</text>
+        <text class="t" x="740" y="140" fill="#6b46c1" font-size="9.5" font-weight="400">option</text>
+
+        <line class="conn" x1="740" y1="152" x2="740" y2="178"/>
+        <line class="conn" x1="660" y1="178" x2="820" y2="178"/>
+        <line class="conn" x1="660" y1="178" x2="660" y2="193"/>
+        <line class="conn" x1="740" y1="178" x2="740" y2="193"/>
+        <line class="conn" x1="820" y1="178" x2="820" y2="193"/>
+
+        <rect class="box" x="620" y="193" width="80" height="42" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="660" y="208" fill="#2c7a7b" font-size="11">180 cm</text>
+        <text class="t" x="660" y="225" fill="#2c7a7b" font-size="9" font-weight="400">&#8364;0</text>
+
+        <rect class="box" x="700" y="193" width="80" height="42" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="740" y="208" fill="#2c7a7b" font-size="11">200 cm</text>
+        <text class="t" x="740" y="225" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;25</text>
+
+        <rect class="box" x="780" y="193" width="80" height="42" fill="#e6fffa" stroke="#38b2ac"/>
+        <text class="t" x="820" y="208" fill="#2c7a7b" font-size="11">220 cm</text>
+        <text class="t" x="820" y="225" fill="#2c7a7b" font-size="9" font-weight="400">+&#8364;50</text>
+
+        <!-- Bloc explicatif : 4 types -->
+        <rect x="140" y="340" width="680" height="105" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+        <text class="t" x="480" y="360" fill="#374151" font-size="11" font-weight="700">Les 4 types de possibilites de choix</text>
+
+        <text x="160" y="382" fill="#2c7a7b" font-size="10" font-weight="700">Choix</text>
+        <text x="205" y="382" fill="#6b7280" font-size="10">= choisir dans une liste (p.ex. Cuir A, Tissu Basic, 200cm)</text>
+        <rect x="555" y="372" width="115" height="16" rx="4" fill="#e6f4ec"/>
+        <text class="t" x="612" y="381" fill="#2d8a4e" font-size="8" font-weight="700">&#10004; de loin le plus utilise</text>
+
+        <text x="160" y="402" fill="#c05621" font-size="10" font-weight="700">Article</text>
+        <text x="207" y="402" fill="#6b7280" font-size="10">= ajouter un article comme choix (p.ex. batterie pour relax)</text>
+        <rect x="610" y="393" width="85" height="16" rx="4" fill="#fed7d7"/>
+        <text class="t" x="652" y="402" fill="#c53030" font-size="8" font-weight="700">tres rare</text>
+
+        <text x="160" y="422" fill="#6b46c1" font-size="10" font-weight="700">Choix numerique</text>
+        <text x="270" y="422" fill="#6b7280" font-size="10">= saisir un nombre libre (p.ex. matelas sur mesure : 217cm)</text>
+        <rect x="615" y="413" width="85" height="16" rx="4" fill="#fed7d7"/>
+        <text class="t" x="657" y="422" fill="#c53030" font-size="8" font-weight="700">tres rare</text>
+
+        <text x="160" y="440" fill="#c53030" font-size="10" font-weight="700">Choix libre</text>
+        <text x="230" y="440" fill="#6b7280" font-size="10">= saisir un texte libre (p.ex. prenom sur lit d'enfant)</text>
+        <rect x="505" y="431" width="85" height="16" rx="4" fill="#fed7d7"/>
+        <text class="t" x="547" y="440" fill="#c53030" font-size="8" font-weight="700">tres rare</text>
+
+        <!-- Exemple prix total -->
+        <rect x="230" y="465" width="500" height="165" rx="10" fill="#1e3a5f"/>
+        <text class="t" x="480" y="490" fill="white" font-size="12" font-weight="700">Exemple : Ohio 3-places, Cuir A Cognac, Metal, 220cm</text>
+
+        <text x="270" y="518" fill="#93bde8" font-size="10.5">Prix de base article</text>
+        <text x="590" y="518" fill="white" font-size="11.5" font-weight="600" text-anchor="end">&#8364; 900</text>
+
+        <text x="270" y="538" fill="#93bde8" font-size="10.5">+ Tissu : Cuir A</text>
+        <text x="590" y="538" fill="white" font-size="11.5" font-weight="600" text-anchor="end">+ &#8364; 200</text>
+
+        <text x="270" y="558" fill="#93bde8" font-size="10.5">+ Pieds : Metal</text>
+        <text x="590" y="558" fill="white" font-size="11.5" font-weight="600" text-anchor="end">+ &#8364; 45</text>
+
+        <text x="270" y="578" fill="#93bde8" font-size="10.5">+ Largeur : 220cm</text>
+        <text x="590" y="578" fill="white" font-size="11.5" font-weight="600" text-anchor="end">+ &#8364; 50</text>
+
+        <line x1="270" y1="588" x2="590" y2="588" stroke="#4a90d9" stroke-width="1"/>
+        <text x="270" y="608" fill="white" font-size="13" font-weight="700">Total prix consommateur</text>
+        <text x="590" y="610" fill="#38a169" font-size="15" font-weight="800" text-anchor="end">&#8364; 1.195</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== HERITAGE ==================== -->
+  <section id="overerving">
+    <h2>Ou configurer les options ? - 3 niveaux</h2>
+    <p class="section-intro">
+      Vous n'avez pas besoin de configurer toutes les options pour chaque article. eCat fonctionne avec l'<strong>heritage</strong> : ce que vous definissez a un niveau superieur s'applique automatiquement a tout ce qui se trouve en dessous.
+    </p>
+
+    <div style="background:white;border-radius:12px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+      <div class="inherit-stack">
+        <div class="inherit-level">
+          <div class="inherit-box" style="background:var(--blue-100);color:var(--blue-900);border-color:var(--blue-500);">
+            &#127760; Choix par defaut
+          </div>
+          <div class="inherit-desc">
+            <strong>Options reutilisables pour le catalogue.</strong>
+            P.ex. le nuancier "Tissu" avec les choix Cuir A, Tissu Basic, Tissu Plus.
+            <br>Vous les creez ici de maniere centralisee, mais ils ne s'appliquent <strong>pas</strong> automatiquement partout - vous devez les ajouter consciemment aux bons programmes.
+          </div>
+        </div>
+
+        <div class="inherit-arrow">&#9660; vous selectionnez quels choix par defaut s'appliquent</div>
+
+        <div class="inherit-level">
+          <div class="inherit-box" style="background:var(--green-100);color:var(--green-600);border-color:var(--green-500);">
+            &#128193; Options du programme
+          </div>
+          <div class="inherit-desc">
+            <strong>Vous choisissez quelles options standard s'appliquent a ce programme.</strong>
+            P.ex. pour le modele Ohio, vous selectionnez le nuancier - tous les choix sous-jacents sont automatiquement inclus.
+            <br>Pour le modele Malu (table), vous n'ajoutez <em>pas</em> le nuancier, mais bien "Essence de bois".
+          </div>
+        </div>
+
+        <div class="inherit-arrow">&#9660; se repercute automatiquement sur tous les articles sous-jacents</div>
+
+        <div class="inherit-level">
+          <div class="inherit-box" style="background:var(--orange-100);color:var(--orange-600);border-color:var(--orange-500);">
+            &#128230; Options de l'article
+          </div>
+          <div class="inherit-desc">
+            <strong>Specifique a 1 article.</strong>
+            P.ex. le Ohio 3-places a une option supplementaire "Mecanisme relax" que le 2-places n'a pas.
+            <br>Toutes les options du programme sont deja presentes automatiquement.
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box" style="margin-top:1.25rem;">
+        <div class="ex-title">Concretement</div>
+        Vous creez le nuancier "Tissu" (Cuir A/Tissu Basic/Tissu Plus) et "Essence de bois" (Chene/Hetre/Chataignier) comme <strong>choix par defaut</strong>.
+        Pour le programme "Ohio" (salon), vous selectionnez "Tissu" comme <strong>option du programme</strong> - cela s'applique immediatement au 2-places, 3-places et canape d'angle. "Essence de bois" n'est pas ajoute ici.
+        Pour le programme "Malu" (salle a manger), vous selectionnez justement "Essence de bois" et pas "Tissu".
+        Seul le Ohio 3-places a une option supplementaire "Mecanisme relax" - c'est une <strong>option de l'article</strong>.
+      </div>
+
+      <div class="highlight-box hl-blue" style="margin-top:0.75rem;">
+        <strong>Pourquoi des choix par defaut ? Un entretien plus facile !</strong>
+        Vous ajoutez une nouvelle essence de bois "Noyer" au choix par defaut "Essence de bois" ? Elle est alors immediatement disponible pour tous les programmes qui utilisent "Essence de bois". Vous n'avez pas besoin de modifier chaque programme separement.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXCEPTIONS ==================== -->
+  <section id="uitzonderingen">
+    <h2>Exceptions - "ceci n'est pas possible avec cela"</h2>
+    <p class="section-intro">
+      Chaque choix n'est pas toujours possible. Avec des <strong>exceptions</strong>, vous excluez des options ou des choix, eventuellement en fonction de choix deja effectues.
+    </p>
+
+    <div class="concepts-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card theme-orange">
+        <div class="card-head"><span class="icon">&#10060;</span> Sans condition</div>
+        <div class="card-body">
+          <p><strong>Toujours bloque</strong>, independamment des autres choix.</p>
+          <div class="example-box" style="background:#fff8f0;border-color:var(--orange-500);">
+            <div class="ex-title">Exemple</div>
+            L'armoire "Utah" n'est <strong>jamais</strong> livrable en bois de Chataignier.
+            <br>&#8594; Exception sans condition sur le choix "Chataignier" pour l'article "Armoire Utah".
+            <br>Le client ne voit tout simplement pas "Chataignier" dans la liste.
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-red">
+        <div class="card-head"><span class="icon">&#128276;</span> Avec condition</div>
+        <div class="card-body">
+          <p><strong>Dependant d'autres choix.</strong> Deux variantes :</p>
+          <div class="example-box" style="background:#fff5f5;border-color:var(--red-500);">
+            <div class="ex-title">Exemple - "Uniquement possible si"</div>
+            La finition "Brillant" n'est <strong>disponible que si</strong> vous choisissez l'essence de bois "Chataignier".
+            <br>&#8594; Vous choisissez Chene ou Hetre ? Alors "Brillant" disparait de la liste.
+          </div>
+          <div class="example-box" style="background:#fff5f5;border-color:var(--red-500);margin-top:0.5rem;">
+            <div class="ex-title">Exemple - "Pas possible si"</div>
+            Les coussins de dos en tissu "Velours" ne sont <strong>pas disponibles si</strong> l'assise est en Cuir A.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRIX ==================== -->
+  <section id="prijzen">
+    <h2>Prix - comment un prix est-il calcule ?</h2>
+    <p class="section-intro">
+      Il existe deux types de prix : le <strong>prix detaillant</strong> (prix d'achat chez le fournisseur, toujours excl. TVA) et le <strong>prix consommateur</strong> (prix de vente recommande, toujours incl. TVA). Le catalogue ne contient souvent qu'un des deux. La conversion peut se faire via un coefficient dans eCat, ou via une condition d'achat dans le systeme ERP (eMeubel ou FurnQube).
+    </p>
+
+    <div class="sub-section">
+      <h3>La liste de prix</h3>
+      <div style="background:white;border-radius:10px;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <p style="font-size:0.85rem;color:var(--gray-600);margin-bottom:0.75rem;">
+          Chaque catalogue a au moins 1 <strong>liste de prix</strong> (par defaut "X"). La liste de prix determine :
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;padding:0.75rem;border-radius:8px;background:var(--blue-100);">
+            <strong style="font-size:0.82rem;color:var(--blue-900);">Type "Prix detaillant"</strong>
+            <p style="font-size:0.78rem;color:var(--blue-700);margin-top:0.25rem;">Vous saisissez le prix d'achat. Le prix consommateur est calcule automatiquement via un coefficient (et eventuellement un arrondi).</p>
+          </div>
+          <div style="flex:1;min-width:200px;padding:0.75rem;border-radius:8px;background:var(--green-100);">
+            <strong style="font-size:0.82rem;color:var(--green-600);">Type "Prix consommateur"</strong>
+            <p style="font-size:0.78rem;color:var(--green-600);margin-top:0.25rem;">Vous saisissez le prix de vente. Le prix detaillant est calcule automatiquement via un coefficient (et eventuellement un arrondi).</p>
+          </div>
+          <div style="flex:1;min-width:200px;padding:0.75rem;border-radius:8px;background:var(--orange-100);">
+            <strong style="font-size:0.82rem;color:var(--orange-600);">Type "Les deux"</strong>
+            <p style="font-size:0.78rem;color:var(--orange-600);margin-top:0.25rem;">Vous saisissez manuellement le prix d'achat et le prix de vente. Pas besoin de coefficient.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3>6 manieres de saisir les prix</h3>
+      <div class="concepts-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">1. Prix fixe par article</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">P.ex. Ohio 3-places = toujours &#8364;900, independamment des options.</p>
+        </div>
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">2. Prix supplementaire par choix d'option</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">P.ex. Cuir A = +&#8364;200 en plus du prix de base. Montant ou pourcentage. Peut aussi etre saisi via une matrice.</p>
+        </div>
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">3. Prix de combinaison (matrice de prix)</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">1 prix pour une combinaison specifique d'options, p.ex. "Ohio 3-places + Cuir A + 200cm = &#8364;1.150". Toujours via une matrice.</p>
+        </div>
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">4. Pourcentage sur le prix total</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">P.ex. une dimension speciale ou une execution en tissu pour laquelle le fournisseur facture +5% sur le prix total.</p>
+        </div>
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">5. Coefficient</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">Facteur de multiplication pour passer du prix d'achat au prix de vente (ou inversement). P.ex. x2.5.</p>
+        </div>
+        <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <h4 style="font-size:0.85rem;color:var(--blue-800);margin-bottom:0.3rem;">6. Arrondi</h4>
+          <p style="font-size:0.8rem;color:var(--gray-600);">Arrondir le prix calcule. P.ex. &#8364;847,63 devient &#8364;849,99 (arrondi a 10, correction -0,01).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3>Ou saisir les prix supplementaires ?</h3>
+      <p style="font-size:0.82rem;color:var(--gray-600);margin-bottom:0.75rem;">
+        Les prix supplementaires sont <strong>generalement saisis au niveau de l'article</strong> - chaque combinaison d'article et de choix d'option a son propre prix. Pour les elements simples avec un prix supplementaire fixe (p.ex. pieds ou accessoires), cela peut aussi se faire au niveau du programme ou des choix par defaut, mais c'est plutot exceptionnel.
+      </p>
+      <div class="price-flow">
+        <div class="price-block" style="background:var(--orange-100);color:var(--orange-600);border-width:3px;">Options de l'article<small>p.ex. Cuir pour Ohio 3-places = +&#8364;200</small></div>
+        <div style="font-size:0.75rem;color:var(--gray-400);padding:0 0.25rem;">ou parfois</div>
+        <div class="price-block" style="background:var(--green-100);color:var(--green-600);">Options du programme<small>p.ex. Pieds metal = +&#8364;45 pour toute la gamme</small></div>
+        <div style="font-size:0.75rem;color:var(--gray-400);padding:0 0.25rem;">ou parfois</div>
+        <div class="price-block" style="background:var(--blue-100);color:var(--blue-900);">Choix par defaut<small>p.ex. accessoire = +&#8364;15 partout</small></div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--gray-500);margin-top:0.25rem;">
+        Le niveau le plus bas l'emporte : s'il y a un prix supplementaire au niveau de l'article, celui-ci ecrase un eventuel prix au niveau du programme.
+      </p>
+    </div>
+
+    <div class="sub-section">
+      <h3>Du prix fournisseur a votre propre prix de vente</h3>
+      <p style="font-size:0.82rem;color:var(--gray-600);margin-bottom:0.75rem;">
+        Le catalogue contient generalement les <strong>prix bruts du fournisseur</strong> (prix detaillant et/ou prix consommateur). Le calcul vers votre propre prix de vente se fait generalement via <strong>eMeubel ou FurnQube</strong> - c'est le plus simple si vous utilisez le meme coefficient pour tout ce qui vient d'un fournisseur ou par modele.
+      </p>
+      <div class="highlight-box hl-blue" style="margin-bottom:0.75rem;">
+        <strong>Quand utiliser eCat ?</strong>
+        Si vous souhaitez utiliser des coefficients differents par article ou par choix d'option. Dans ce cas, vous pouvez calculer les prix nets dans eCat via ces etapes :
+      </div>
+      <div class="price-flow">
+        <div class="price-block" style="background:var(--blue-100);color:var(--blue-900);">PA brut<small>prix detaillant fournisseur</small></div>
+        <div class="price-arrow">&times;</div>
+        <div class="price-block" style="background:var(--orange-100);color:var(--orange-600);">Coeff. net<small>remise comm., p.ex. x0.9</small></div>
+        <div class="price-arrow">=</div>
+        <div class="price-block" style="background:var(--green-100);color:var(--green-600);">PA net<small>votre prix d'achat</small></div>
+        <div class="price-arrow">&times;</div>
+        <div class="price-block" style="background:var(--purple-100);color:var(--purple-600);">Coeff. PV<small>votre marge, p.ex. x2.5</small></div>
+        <div class="price-arrow">=</div>
+        <div class="price-block" style="background:var(--teal-100);color:var(--teal-600);">Votre PV<small>votre prix de vente</small></div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--gray-500);margin-top:0.25rem;">
+        Les coefficients sont configurables a 3 niveaux : catalogue (tout), programme (1 gamme) ou article (1 produit). Le niveau le plus bas l'emporte.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PUBLICATION ==================== -->
+  <section id="publicatie">
+    <h2>Publier et utiliser</h2>
+    <p class="section-intro">
+      Votre catalogue dans eCat est une "version de travail" (le catalogue mere). Pour l'utiliser, vous devez le <strong>publier</strong>. Cela cree une version concrete pour 1 groupe de clients avec 1 liste de prix.
+    </p>
+
+    <div class="workflow-bar" style="margin-bottom:1.25rem;">
+      <div class="wf-phase wf-1">
+        <h4>Preparer les programmes</h4>
+        <p>Par programme :<br>clic droit &rarr; "a publier"</p>
+      </div>
+      <div class="wf-phase wf-2">
+        <h4>Preparer le catalogue</h4>
+        <p>Onglet General :<br>cocher "A publier"</p>
+      </div>
+      <div class="wf-phase wf-3">
+        <h4>Creer la tache</h4>
+        <p>Groupe de clients + liste de prix<br>+ date de publication<br>+ catalogue a remplacer</p>
+      </div>
+      <div class="wf-phase wf-4">
+        <h4>Publier</h4>
+        <p>Directement ou via<br>traitement de nuit</p>
+      </div>
+    </div>
+
+    <div class="concepts-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card theme-blue">
+        <div class="card-head"><span class="icon">&#128193;</span> Avec eMeubel (directement lie)</div>
+        <div class="card-body">
+          <p>eCat et eMeubel sont directement lies. Apres publication :</p>
+          <ul style="list-style:disc;padding-left:1rem;font-size:0.82rem;color:var(--gray-600);margin-top:0.5rem;">
+            <li>Traiter le catalogue (nuit ou manuellement)</li>
+            <li>Lier les programmes/articles aux modeles</li>
+            <li>Verifier les articles non retrouves</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card theme-green">
+        <div class="card-head"><span class="icon">&#128194;</span> Avec FurnQube (systeme independant)</div>
+        <div class="card-body">
+          <p>eCat et FurnQube sont deux systemes independants. Apres publication (toujours directe, pas de traitement de nuit) :</p>
+          <ul style="list-style:disc;padding-left:1rem;font-size:0.82rem;color:var(--gray-600);margin-top:0.5rem;">
+            <li><strong>Exporter</strong> le catalogue depuis eCat</li>
+            <li><strong>Importer</strong> le fichier dans FurnQube</li>
+            <li>Lier les programmes/articles aux modeles</li>
+            <li>Verifier les articles non retrouves</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="concepts-grid" style="grid-template-columns: 1fr 1fr 1fr;margin-top:1rem;">
+      <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <h4 style="font-size:0.88rem;color:var(--blue-800);margin-bottom:0.5rem;">Phases d'un catalogue</h4>
+        <ul style="list-style:none;padding:0;font-size:0.82rem;">
+          <li style="padding:0.25rem 0;"><span class="tag tag-blue">Pas encore valide</span> Pret pour plus tard</li>
+          <li style="padding:0.25rem 0;"><span class="tag tag-green">Liste de prix actuelle</span> Actuellement en usage</li>
+          <li style="padding:0.25rem 0;"><span class="tag tag-orange">Nouvelle liste de prix</span> Prepare, pas encore actif</li>
+          <li style="padding:0.25rem 0;"><span class="tag tag-purple">Expire</span> Obsolete, plus utilisable</li>
+        </ul>
+      </div>
+      <div style="background:white;border-radius:10px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <h4 style="font-size:0.88rem;color:var(--blue-800);margin-bottom:0.5rem;">Bon a savoir</h4>
+        <ul style="list-style:disc;padding-left:1rem;font-size:0.82rem;color:var(--gray-600);">
+          <li>Chaque publication = nouvelle version avec son propre numero</li>
+          <li>Modifiez toujours le catalogue mere, jamais le catalogue publie</li>
+          <li>Publiez de preference la nuit (charge importante pour eMeubel)</li>
+          <li>Nettoyez regulierement les anciennes versions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IMPORT/EXPORT ==================== -->
+  <section id="import-export">
+    <h2>Import et export</h2>
+    <p class="section-intro">
+      Les catalogues sont echanges en <strong>eCatXML</strong> - le format standard avec structure complete, options et prix.
+    </p>
+
+    <div class="concepts-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card theme-purple">
+        <div class="card-head"><span class="icon">&#128229;</span> Import - recevoir un catalogue</div>
+        <div class="card-body">
+          <p>Les catalogues des fournisseurs sont generalement importes <strong>directement dans eMeubel ou FurnQube</strong> - les catalogues recus ne sont normalement pas modifies dans eCat.</p>
+          <p style="margin-top:0.5rem;">L'import dans eCat meme est surtout destine aux catalogues propres que vous souhaitez modifier.</p>
+          <div class="example-box" style="background:#f3f0ff;border-color:var(--purple-500);margin-top:0.5rem;">
+            <div class="ex-title">Conseil</div>
+            Importez les gros catalogues via le <strong>traitement de nuit</strong> (dossier d'import XML). L'import direct ralentit le systeme.
+          </div>
+        </div>
+      </div>
+
+      <div class="card theme-teal">
+        <div class="card-head"><span class="icon">&#128228;</span> Export - envoyer un catalogue</div>
+        <div class="card-body">
+          <p>Surtout pertinent pour les <strong>grossistes</strong> qui souhaitent partager des catalogues avec des magasins utilisant eMeubel ou FurnQube.</p>
+          <ul style="margin-top:0.5rem;">
+            <li>Lors de la publication, vous pouvez creer simultanement un export</li>
+            <li>Le format et la methode d'export sont configurables par fiche client</li>
+            <li>Differents clients peuvent recevoir de differentes manieres</li>
+          </ul>
+          <div class="example-box" style="background:#f0fffe;border-color:var(--teal-500);margin-top:0.5rem;">
+            <div class="ex-title">Multimedia</div>
+            Les photos se trouvent dans un fichier zip separe. Apres import, elles doivent etre placees au bon emplacement sur le serveur (voir parametres de la societe).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:2rem;color:var(--gray-400);font-size:0.78rem;border-top:1px solid var(--gray-200);margin-top:2rem;">
+    Formation eCat - apercu schematique
+  </footer>
+
+</div>
+
+</body>
+</html>
